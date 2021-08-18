@@ -1,6 +1,4 @@
-# UIView
-
-## hitTest(_:with:) 和 point(inside:with:)
+# hitTest(_:with:) 和 point(inside:with:)
 
 这两个方法都是用来处理 UIView 的点击事件的
 
