@@ -89,3 +89,8 @@ class C {
 技术要用于实践才能更好地发挥其价值，正如本文所说的 Swift 命名空间，就有很多热门的三方 sdk 采用了类似的设计，例如 [SnapKit](https://github.com/SnapKit/SnapKit)、[RxSwift](https://github.com/ReactiveX/RxSwift)、[KingFisher](https://github.com/onevcat/Kingfisher) 等。
 
 我们在开发的过程中也有很多可以用到的场景，例如在组件化开发时，一般会有一个项目通用组件，它一般用来放置整个工程通用的封装，例如颜色、字号等等。在实际开发中可能会出现部分组件使用的颜色或字号与通用组件的不一致，那么此时我们的通用组件如果采用了自定义命名空间，就不用担心子组件中的扩展名与其重名了，同时也能保证命名的统一，让开发人员一眼便知封装的含义。
+
+# 参考链接
+
+* https://swifter.tips/namespace/
+* https://juejin.cn/post/6844903886407335950
