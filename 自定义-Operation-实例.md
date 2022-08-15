@@ -1,4 +1,6 @@
 
+# AsyncOperation
+
 ```Objective-C
 @class AsyncOperation;
 typedef void (^AsyncBlock)(AsyncOperation * asyncOperation);
@@ -54,6 +56,57 @@ typedef void (^AsyncBlock)(AsyncOperation * asyncOperation);
     self.finished = YES;
     [self didChangeValueForKey:@"isExecuting"];
     [self didChangeValueForKey:@"isFinished"];
+}
+
+@end
+```
+
+# AsyncOperationQueue
+```Objective-C
+@interface AsyncOperationQueue : NSOperationQueue
+
+@property (nonatomic, strong) void(^_Nullable operationsFinishedBlock)(void);
+
+@end
+```
+
+```Objective-C
+NSString* kOperationCount = @"operationCount";
+static NSString *kQueueOperationsChanged = @"kQueueOperationsChanged";
+
+@implementation AsyncOperationQueue
+
+- (instancetype)init {
+    self = [super init];
+    if (self) {
+        [self installObserver];
+    }
+    return self;
+}
+
+- (void)dealloc {
+    [self uninstallObserver];
+}
+
+- (void)installObserver {
+    [self addObserver:self forKeyPath:kOperationCount options:NSKeyValueObservingOptionNew|NSKeyValueObservingOptionOld context:NULL];
+}
+
+- (void)uninstallObserver {
+    [self removeObserver:self forKeyPath:kOperationCount];
+}
+
+- (void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary<NSKeyValueChangeKey,id> *)change context:(void *)context {
+    if ([keyPath isEqualToString:kOperationCount]) {
+        if (self.operationCount == 0) {
+            if (self.operationsFinishedBlock) {
+                self.operationsFinishedBlock();
+            }
+        }
+    }
+    else {
+        [super observeValueForKeyPath:keyPath ofObject:object change:change context:context];
+    }
 }
 
 @end
