@@ -1,7 +1,5 @@
 > iOS 14 & macOS Big Sur
 
-[toc]
-
 # Apps and Widgets 
 * Scene
   * App Essentials in SwiftUI (WWDC20)
