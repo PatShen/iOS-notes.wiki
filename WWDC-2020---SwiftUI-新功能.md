@@ -1,8 +1,8 @@
-# WWDC 2020 (iOS 14 & macOS Big Sur)
+> iOS 14 & macOS Big Sur
 
-## SwiftUI 新功能
+[toc]
 
-### Apps and Widgets 
+# Apps and Widgets 
 * Scene
   * App Essentials in SwiftUI (WWDC20)
 * `WindowGroup`
@@ -17,13 +17,13 @@
   * Build Complications in SwiftUI (WWDC20)
   * Creating Complications for Apple Watch (WWDC20)
 
-## Lists and Collections
+# Lists and Collections
 * List
   * 动态数据驱动
   * 延迟加载
   * Stacks, Grids, and Outlines in SwiftUI (WWDC20)
 
-## Toolbars and Controls
+# Toolbars and Controls
 * .toolbar
   * ToolbarItem
   * SF Symbols 2.0 (WWDC20): 在 app 中使用 SF Symbols
@@ -44,7 +44,7 @@ Label {
   * activity indicator
 * Gauge(仪表盘)
 
-## New Effects and Styling
+# New Effects and Styling
 
 * .matchedGeometryEffect
 * ContainerRelativeShape
@@ -54,7 +54,7 @@ Label {
   * List item tinting
   * Switching tinting
 
-## System Integration
+# System Integration
 
 * Link
   * 打开默认浏览器
